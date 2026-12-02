@@ -156,8 +156,16 @@ flyout con l'icona a panino in alto a sinistra. *(Origine: `receipt-capture`, 11
 
 ## Build Android — trappole
 
+### Gli aggiornamenti MAUI devono restare compatibili con il framework
+Il progetto usa `net11.0-android`: `Microsoft.Maui.Controls` e il riferimento a
+`Microsoft.Maui.Graphics` nei test restano sulla linea 10. Aggiornarli a 11.0.10
+provoca `MA003`: il pacchetto richiede il workload MAUI 11, mentre per questo target
+viene selezionato MAUI 10. Tenere anche `Microsoft.Extensions.Logging.Debug` sulla
+linea 10; il passaggio a .NET 11 richiede una migrazione coordinata di target,
+SDK, workload e pipeline CI.
+
 ### Fragment e Fragment.Ktx devono usare la stessa linea
-MAUI 10.0.120 e ML Kit TextRecognition 116.0.1.9 risolvono AndroidX Fragment 1.9.0,
+MAUI 11.0.10 e ML Kit TextRecognition 116.0.1.9 risolvono AndroidX Fragment 1.9.0,
 ma BarcodeScanning.Native.Maui 3.1.0 richiede ancora Fragment.Ktx 1.8.9.3. NuGet segnala
 `NU1608` e D8/R8 fallisce con `FragmentKt is defined multiple times`. Il riferimento
 esplicito a `Xamarin.AndroidX.Fragment.Ktx 1.9.0` allinea le dipendenze senza annullare

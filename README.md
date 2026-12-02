@@ -15,7 +15,7 @@ L'app non è distribuita tramite Play Store. L'ultimo APK firmato è sempre disp
 Prerequisiti: .NET SDK nella versione indicata in [`global.json`](global.json), con il workload `maui-android` installato (`dotnet workload install maui-android`).
 
 ```bash
-dotnet build src/CardMaster/CardMaster.csproj -f net10.0-android
+dotnet build src/CardMaster/CardMaster.csproj -f net11.0-android
 ```
 
 Le build locali/Debug non richiedono il keystore di firma (usato solo in CI per le build Release).
