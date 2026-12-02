@@ -56,7 +56,7 @@ jobs:
       - name: Publish signed APK
         run: >
           dotnet publish src/CardMaster/CardMaster.csproj
-          -c Release -f net10.0-android
+          -c Release -f net11.0-android
           -p:AndroidPackageFormat=apk
           -p:ApplicationVersion=${{ steps.ver.outputs.code }}
           -p:ApplicationDisplayVersion=${{ steps.ver.outputs.name }}
@@ -69,9 +69,9 @@ jobs:
       - name: Locate APK
         id: apk
         run: |
-          APK=$(find src/CardMaster/bin/Release/net10.0-android -name "*-Signed.apk" | head -n1)
+          APK=$(find src/CardMaster/bin/Release/net11.0-android -name "*-Signed.apk" | head -n1)
           if [[ -z "$APK" ]]; then
-            APK=$(find src/CardMaster/bin/Release/net10.0-android -name "*.apk" | head -n1)
+            APK=$(find src/CardMaster/bin/Release/net11.0-android -name "*.apk" | head -n1)
           fi
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Trovato APK: $APK"
