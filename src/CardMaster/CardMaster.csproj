@@ -81,8 +81,6 @@
 		     funzionante al primo avvio senza rete e senza dipendere dai Play Services del device
 		     (distribuzione fuori dal Play Store). Prezzo: qualche MB di APK. -->
 		<PackageReference Include="Xamarin.Google.MLKit.TextRecognition" Version="116.0.1.9" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
-		<!-- Restare sulla linea MAUI 10 finché il progetto usa net11.0-android:
-		     MAUI 11 richiede il workload .NET 11 (errore MA003). -->
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
 		<!-- Allineare Fragment e Ktx sulla stessa versione, altrimenti
 		     BarcodeScanning.Native.Maui 3.1.0 seleziona 1.8.9.3 e duplica FragmentKt in D8/R8. -->
