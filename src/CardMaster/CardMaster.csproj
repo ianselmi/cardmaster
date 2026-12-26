@@ -85,6 +85,9 @@
 		<!-- Allineare Fragment e Ktx sulla stessa versione, altrimenti
 		     BarcodeScanning.Native.Maui 3.1.0 seleziona 1.8.9.3 e duplica FragmentKt in D8/R8. -->
 		<PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.1" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+		<!-- Stesso allineamento per Collection: ML Kit 116.0.1.10 porta Collection.Jvm 1.7.0, mentre
+		     BarcodeScanning.Native.Maui 3.1.0 richiede Collection.Ktx 1.6.0.1 (Jvm < 1.6.1) → NU1107. -->
+		<PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.7.0" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
 		<!-- Backup su Google Drive: schedulazione periodica in background -->
 		<PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.12.0" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
