@@ -80,14 +80,14 @@
 		     non la variante play-services che lo scarica al primo uso: serve il riconoscimento
 		     funzionante al primo avvio senza rete e senza dipendere dai Play Services del device
 		     (distribuzione fuori dal Play Store). Prezzo: qualche MB di APK. -->
-		<PackageReference Include="Xamarin.Google.MLKit.TextRecognition" Version="116.0.1.9" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+		<PackageReference Include="Xamarin.Google.MLKit.TextRecognition" Version="116.0.1.10" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 		<!-- Allineare Fragment e Ktx sulla stessa versione, altrimenti
 		     BarcodeScanning.Native.Maui 3.1.0 seleziona 1.8.9.3 e duplica FragmentKt in D8/R8. -->
 		<PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.1" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
 		<!-- Backup su Google Drive: schedulazione periodica in background -->
 		<PackageReference Include="Xamarin.AndroidX.Work.Runtime" Version="2.12.0" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 		<PackageReference Include="sqlite-net-base" Version="1.9.172" />
 		<PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
 		<PackageReference Include="ZXing.Net" Version="0.16.11" />
