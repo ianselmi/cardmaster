@@ -171,6 +171,12 @@ ma BarcodeScanning.Native.Maui 3.1.0 richiede ancora Fragment.Ktx 1.8.9.3. NuGet
 esplicito a `Xamarin.AndroidX.Fragment.Ktx 1.9.0` allinea le dipendenze senza annullare
 gli aggiornamenti di MAUI e ML Kit.
 
+### Anche Collection e Collection.Ktx devono usare la stessa linea
+ML Kit TextRecognition 116.0.1.10 porta `Xamarin.AndroidX.Collection.Jvm` 1.7.0, ma
+BarcodeScanning.Native.Maui 3.1.0 richiede Collection.Ktx 1.6.0.1, che accetta solo Jvm < 1.6.1:
+il restore fallisce con `NU1107`. Il riferimento esplicito a `Xamarin.AndroidX.Collection.Ktx 1.7.0`
+allinea le due dipendenze.
+
 ### Crash a `Theme.MaterialComponents` dopo build incrementali: pulire `obj/`
 Sintomo: l'app crasha all'avvio, prima di mostrare qualunque pagina, con
 
